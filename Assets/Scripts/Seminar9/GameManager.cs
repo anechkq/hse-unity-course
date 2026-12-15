@@ -1,0 +1,36 @@
+using System;
+using UnityEngine;
+
+namespace Objects
+{
+    public class GameManager : MonoBehaviour
+    {
+        public static GameManager Instance;
+        public event Action<int> OnScoreChanged;
+
+        int score = 0;
+
+        void Awake()
+        {
+            if (Instance != null && Instance != this)
+            {
+                Destroy(gameObject);
+                return;
+            }
+
+            Instance = this;
+        }
+
+        public void AddScore(int v)
+        {
+            score += v;
+            OnScoreChanged?.Invoke(score);
+        }
+
+        void OnDestroy()
+        {
+            if (Instance == this)
+                Instance = null;
+        }
+    }
+}
